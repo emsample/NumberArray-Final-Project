@@ -29,7 +29,7 @@ public:
 	~NumberArray()
 	{
 		delete[] data;
-		std::cout << "Destructor called" << endl;
+		std::cout << "Destructor called" << std::endl;
 	}
 	NumberArray(const NumberArray<T>& other)
 	{
@@ -131,9 +131,9 @@ public:
 		std::cout << "Array: | ";
 		for (int i = 0; i < size; i++)
 		{
-			cout << data[i] << " | ";
+			std::cout << data[i] << " | ";
 		}
-		cout << endl;
+		std::cout << std::endl;
 	}
 };
 #endif
