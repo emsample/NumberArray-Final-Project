@@ -1,15 +1,16 @@
 #ifndef NUMBERARRAY_H
 #define NUMBERARRAY_H
 #include <stdexcept>
+#include <iostream>
 template <typename T>
 class NumberArray
 {
 private: 
 	int size;
-	double* data;
+	T* data;
 	static const int MAX_SIZE = 10;
 public:
-	NumberArray(int size = MAX_SIZE)
+	NumberArray(int sizeIn = MAX_SIZE)
 	{
 		if (sizeIn <= 0)
 		{
