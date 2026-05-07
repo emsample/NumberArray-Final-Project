@@ -9,8 +9,7 @@ private:
 	double* data;
 	static const int MAX_SIZE = 10;
 public:
-	NumberArray(int size = MAX_SIZE);
-	NumberArray::NumberArray(int sizeIn)
+	NumberArray(int size = MAX_SIZE)
 	{
 		if (sizeIn <= 0)
 		{
@@ -20,30 +19,27 @@ public:
 		{
 			size = sizeIn;
 		}
-		data = new double[size];
+		data = new T[size];
 		for (int i = 0; i < size; i++)
 		{
 			data[i] = 0.0;
 		}
 	}
-	~NumberArray();
-	NumberArray::~NumberArray()
+	~NumberArray()
 	{
 		delete[] data;
 		cout << "Destructor called" << endl;
 	}
-	NumberArray(const NumberArray<T>& other);
-	NumberArray::NumberArray(const NumberArray& other)
+	NumberArray(const NumberArray<T>& other)
 	{
 		size = other.size;
-		data = new double[size];
+		data = new T[size];
 		for (int i = 0; i < size; i++)
 		{
 			data[i] = other.data[i];
 		}
 	}
-	NumberArray<T>& operator=(const NumberArray<T>& other);
-	NumberArray& NumberArray::operator=(const NumberArray& other)
+	NumberArray<T>& operator=(const NumberArray<T>& other)
 	{
 		if (this == &other)
 		{
@@ -51,15 +47,14 @@ public:
 		}
 		delete[] data;
 		size = other.size;
-		data = new double[size];
+		data = new T[size];
 		for (int i = 0; i < size; i++)
 		{
 			data[i] = other.data[i];
 		}
 		return *this;
 	}
-	void setNumber(int index, T value);
-	void NumberArray::setNumber(int index, double value)
+	void setNumber(int index, T value)
 	{
 		if (index >= 0 && index < size)
 		{
@@ -70,12 +65,12 @@ public:
 			cout << "Out of bounds error" << endl;
 		}
 	}
-	double getNumber(int index) const;
-
-	double getMin() const;
-	double getMax() const;
-	double getAverage() const;
+	T getNumber(int index) const
+	
+	T getMin() const;
+	T getMax() const;
+	T getAverage() const;
+	T getSize() const;
 	void print() const;
-	int getSize() const;
 };
 #endif
