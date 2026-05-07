@@ -34,7 +34,7 @@ public:
 	{
 		size = other.size;
 		data = new T[size];
-		for (int i = 0; i < size; i++)x
+		for (int i = 0; i < size; i++)
 		{
 			data[i] = other.data[i];
 		}
