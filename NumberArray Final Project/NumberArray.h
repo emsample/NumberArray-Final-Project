@@ -1,6 +1,7 @@
-w#ifndef NUMBERARRAY_H
+#ifndef NUMBERARRAY_H
 #define NUMBERARRAY_H
 
+template <typename T>
 class NumberArray
 {
 private: 
@@ -10,9 +11,9 @@ private:
 public:
 	NumberArray(int size = MAX_SIZE);
 	~NumberArray();
-	NumberArray(const NumberArray& other);
-	NumberArray& operator=(const NumberArray& other);
-	void setNumber(int index, double value);
+	NumberArray(const NumberArray<T>& other);
+	NumberArray<T>& operator=(const NumberArray<T>& other);
+	void setNumber(int index, T value);
 	double getNumber(int index) const;
 	double getMin() const;
 	double getMax() const;
