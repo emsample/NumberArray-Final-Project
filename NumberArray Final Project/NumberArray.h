@@ -61,9 +61,7 @@ public:
 			data[index] = value;
 		}
 		else
-		{
-			cout << "Out of bounds error" << endl;
-		}
+			throw std::out_of_range("Index out of range");
 	}
 	T getNumber(int index) const
 	{
@@ -74,8 +72,7 @@ public:
 		}
 		else
 		{
-			cout << "Out of bounds error" << endl;
-			return defaultValue;
+			throw std::out_of_range("Index out of range");
 		}
 	}
 	T getMin() const
