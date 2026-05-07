@@ -66,11 +66,76 @@ public:
 		}
 	}
 	T getNumber(int index) const
-	
-	T getMin() const;
-	T getMax() const;
-	T getAverage() const;
-	T getSize() const;
-	void print() const;
+	{
+		static double defaultValue = 0.0;
+		if (index >= 0 && index < size)
+		{
+			return data[index];
+		}
+		else
+		{
+			cout << "Out of bounds error" << endl;
+			return defaultValue;
+		}
+	}
+	T getMin() const
+	{
+		if (size <= 0)
+		{
+			return 0.0;
+		}
+		double min = data[0];
+		for (int i = 1; i < size; i++)
+		{
+			if (data[i] < min)
+			{
+				min = data[i];
+			}
+		}
+		return min;
+	}
+	T getMax() const
+	{
+		if (size <= 0)
+		{
+			return 0.0;
+		}
+		double max = data[0];
+		for (int i = 1; i < size; i++)
+		{
+			if (data[i] > max)
+			{
+				max = data[i];
+			}
+		}
+		return max;
+	}
+	T getAverage() const
+	{
+		if (size <= 0)
+		{
+			return 0.0;
+		}
+		double sum = 0.0;
+		for (int i = 0; i < size; i++)
+		{
+			sum += data[i];
+		}
+		return sum / size;
+
+	}
+	T getSize() const
+	{
+		return size;
+	}
+	void print() const
+	{
+		cout << "Array: | ";
+		for (int i = 0; i < size; i++)
+		{
+			cout << data[i] << " | ";
+		}
+		cout << endl;
+	}
 };
 #endif
