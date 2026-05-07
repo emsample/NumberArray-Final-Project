@@ -1,6 +1,6 @@
 #ifndef NUMBERARRAY_H
 #define NUMBERARRAY_H
-
+#include <stdexcept>
 template <typename T>
 class NumberArray
 {
@@ -84,7 +84,7 @@ public:
 		{
 			return 0.0;
 		}
-		double min = data[0];
+		T min = data[0];
 		for (int i = 1; i < size; i++)
 		{
 			if (data[i] < min)
@@ -100,7 +100,7 @@ public:
 		{
 			return 0.0;
 		}
-		double max = data[0];
+		T max = data[0];
 		for (int i = 1; i < size; i++)
 		{
 			if (data[i] > max)
@@ -116,7 +116,7 @@ public:
 		{
 			return 0.0;
 		}
-		double sum = 0.0;
+		T sum = 0.0;
 		for (int i = 0; i < size; i++)
 		{
 			sum += data[i];
